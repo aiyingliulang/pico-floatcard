@@ -1,0 +1,12 @@
+rootProject.name="FloatCard"
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("https://artifact.bytedance.com/repository/Volcengine")
+            content { includeGroupByRegex("com[.]pico.*") }
+        }
+    }
+}
+include ':app'

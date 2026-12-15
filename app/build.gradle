@@ -1,0 +1,57 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.3'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21'
+        classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.0.21'
+    }
+}
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+android {
+    namespace 'works.penguin.floatcard'
+    compileSdk 35
+    defaultConfig {
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+    flavorDimensions 'surface'
+    productFlavors {
+        flat { dimension 'surface'; applicationIdSuffix '.flat' }
+        spatial { dimension 'surface'; ndk { abiFilters 'arm64-v8a' } }
+    }
+    buildFeatures { compose true }
+    testOptions { unitTests.includeAndroidResources = true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+    testFlatImplementation "junit:junit:4.13.2"
+    testFlatImplementation "org.robolectric:robolectric:4.14.1"
+    testFlatImplementation "androidx.compose.ui:ui-test-junit4:1.7.6"
+    implementation 'androidx.compose.material3:material3:1.3.1'
+    implementation 'androidx.activity:activity-compose:1.9.3'
+    spatialImplementation platform('com.pico.spatial:bom:6.3.4')
+    spatialImplementation 'com.pico.spatial.ui:foundation'
+    spatialImplementation 'com.pico.spatial.ui:platform'
+    spatialImplementation 'com.pico.spatial.core:core'
+    spatialImplementation 'com.pico.spatial.foundation:foundation'
+}
+
+// Spatial supplies its own versions of these Compose modules.
+configurations.configureEach {
+    if (name.startsWith('spatial')) {
+        exclude group: 'androidx.compose.ui', module: 'ui'
+        exclude group: 'androidx.compose.ui', module: 'ui-graphics'
+        exclude group: 'androidx.compose.ui', module: 'ui-text'
+        exclude group: 'androidx.compose.foundation', module: 'foundation'
+    }
+}

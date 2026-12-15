@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/floatcard"
+        android:label="浮卡空间"
+        android:theme="@android:style/Theme.Material.NoActionBar" />
+</manifest>
